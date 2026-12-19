@@ -21,34 +21,53 @@
         .bulb:nth-child(4n+3) { background: #10b981; color: #10b981; animation-delay: 0.8s; }
         .bulb:nth-child(4n+4) { background: #3b82f6; color: #3b82f6; animation-delay: 1.2s; }
         @keyframes glowPulse { 0% { opacity: 0.55; box-shadow: 0 2px 5px currentColor; transform: scale(0.95); } 100% { opacity: 1; box-shadow: 0 4px 16px currentColor, 0 0 8px currentColor; transform: scale(1.08); } }
-        .card { position: relative; z-index: 10; background: #ffffff; width: 100%; max-width: 660px; border-radius: 20px; padding: 30px 24px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35); text-align: center; }
+        .card { position: relative; z-index: 10; background: #ffffff; width: 100%; max-width: 660px; border-radius: 20px; padding: 30px 24px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35); text-align: center; overflow: hidden; }
         .intro-layout { display: flex; align-items: center; justify-content: center; gap: 24px; }
         .santa-box { width: 170px; flex-shrink: 0; animation: floatSanta 3.2s ease-in-out infinite; }
         @keyframes floatSanta { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
         .intro-form { flex: 1; text-align: center; }
-        @media (max-width: 500px) { .intro-layout { flex-direction: column; gap: 12px; } .santa-box { width: 135px; } }
+        /* Картинка слева снизу на втором экране (с описанием) */
+        .desc-screen { position: relative; padding-bottom: 10px; }
+        .desc-bottom-left-img { position: absolute; bottom: -16px; left: -10px; width: 115px; height: auto; object-fit: contain; pointer-events: none; }
+        @media (max-width: 500px) {
+            .intro-layout { flex-direction: column; gap: 12px; }
+            .santa-box { width: 135px; }
+            .desc-bottom-left-img { width: 85px; bottom: -12px; left: -6px; }
+            .desc-screen { padding-bottom: 45px; }
+        }
         h1 { font-size: 22px; margin-top: 0; color: #1b4332; }
         p { font-size: 16px; line-height: 1.5; color: #374151; }
         input { width: 100%; max-width: 260px; padding: 12px 16px; font-size: 16px; border: 2px solid #d1d5db; border-radius: 12px; text-align: center; margin: 10px 0; outline: none; }
         input:focus { border-color: #2e7d32; }
-        .btn-green { background: #2e7d32; color: white; border: none; padding: 14px 28px; font-size: 16px; font-weight: bold; border-radius: 12px; cursor: pointer; margin-top: 14px; width: 100%; max-width: 260px; transition: background-color 0.25s ease, transform 0.2s ease; }
+        .btn-green { position: relative; z-index: 2; background: #2e7d32; color: white; border: none; padding: 14px 28px; font-size: 16px; font-weight: bold; border-radius: 12px; cursor: pointer; margin-top: 14px; width: 100%; max-width: 260px; transition: background-color 0.25s ease, transform 0.2s ease; }
         .btn-green:hover { background: #256628; transform: translateY(-2px); }
         .btn-green:active { transform: scale(0.98); }
-        .dates-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
-        .date-btn { background: #c62828; color: white; border: none; padding: 18px 0; font-size: 16px; font-weight: bold; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 10px rgba(198, 40, 40, 0.3); transition: background-color 0.45s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
-        .date-btn:hover { transform: translateY(-4px) scale(1.06); box-shadow: 0 10px 20px rgba(198, 40, 40, 0.45); background: #d32f2f; }
+        .dates-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 26px; }
+        .date-btn { position: relative; background-color: #c62828; color: white; border: none; padding: 18px 0; font-size: 16px; font-weight: bold; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 10px rgba(198, 40, 40, 0.3); transition: background-color 0.45s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .date-btn:hover { transform: translateY(-4px) scale(1.06); box-shadow: 0 10px 20px rgba(198, 40, 40, 0.45); background-color: #d32f2f; }
         .date-btn:active { transform: scale(0.94); }
-        .date-btn.opened { background: #2e7d32; box-shadow: 0 4px 12px rgba(46, 125, 50, 0.35); animation: popOpen 0.5s ease forwards, softPulse 2.8s 0.5s infinite ease-in-out; }
-        .date-btn.opened:hover { background: #388e3c; box-shadow: 0 10px 20px rgba(46, 125, 50, 0.55); transform: translateY(-4px) scale(1.06); }
+        .date-btn.today-gift { background-image: linear-gradient(to right, transparent 43%, #fbbf24 43%, #fbbf24 57%, transparent 57%), linear-gradient(to bottom, transparent 40%, #fbbf24 40%, #fbbf24 60%, transparent 60%); border: 2px solid #fbbf24; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.45); animation: giftWiggle 2.4s infinite ease-in-out; }
+        .date-btn.today-gift::before { content: "🎀"; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); font-size: 20px; line-height: 1; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25)); z-index: 3; }
+        .date-btn.today-gift span { position: relative; z-index: 2; background: rgba(153, 27, 27, 0.92); padding: 3px 8px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+        .date-btn.today-gift.opened span { background: rgba(27, 67, 50, 0.92); }
+        @keyframes giftWiggle { 0%, 100% { transform: rotate(0deg) scale(1); } 15% { transform: rotate(-2.5deg) scale(1.03); } 30% { transform: rotate(2.5deg) scale(1.03); } 45% { transform: rotate(0deg) scale(1); } }
+        .date-btn.opened { background-color: #2e7d32; box-shadow: 0 4px 12px rgba(46, 125, 50, 0.35); animation: popOpen 0.5s ease forwards, softPulse 2.8s 0.5s infinite ease-in-out; }
+        .date-btn.opened:hover { background-color: #388e3c; box-shadow: 0 10px 20px rgba(46, 125, 50, 0.55); transform: translateY(-4px) scale(1.06); }
         @keyframes popOpen { 0% { transform: scale(1); } 45% { transform: scale(1.1); } 100% { transform: scale(1); } }
         @keyframes softPulse { 0%, 100% { transform: scale(1); box-shadow: 0 4px 12px rgba(46, 125, 50, 0.35); } 50% { transform: scale(1.03); box-shadow: 0 6px 18px rgba(46, 125, 50, 0.6); } }
         .hidden { display: none !important; }
-        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.65); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
-        .modal-box { position: relative; overflow: hidden; background: white; border-radius: 22px; padding: 44px 32px 34px; max-width: 540px; width: 100%; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.45); animation: modalAppear 0.28s ease-out; }
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.65); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 100; overflow-y: auto; }
+        .modal-box { position: relative; overflow: hidden; background: white; border-radius: 22px; padding: 44px 28px 30px; max-width: 540px; width: 100%; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.45); animation: modalAppear 0.28s ease-out; margin: auto; }
         @keyframes modalAppear { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
-        #modal-title { margin-top: 0; margin-bottom: 16px; font-size: 24px; color: #1b4332; }
-        #modal-body { font-size: 18px; line-height: 1.6; color: #1f2937; margin-bottom: 18px; white-space: pre-line; }
-        .hint-box { background: #fef2f2; border: 1.5px dashed #c62828; border-radius: 14px; padding: 16px 18px; margin-top: 18px; margin-bottom: 10px; font-size: 17px; line-height: 1.5; font-weight: 500; color: #991b1b; }
+        #modal-title { margin-top: 0; margin-bottom: 14px; font-size: 24px; color: #1b4332; }
+        #modal-body { font-size: 18px; line-height: 1.6; color: #1f2937; margin-bottom: 16px; white-space: pre-line; }
+        .hint-box { background: #fef2f2; border: 1.5px dashed #c62828; border-radius: 14px; padding: 14px 18px; margin-top: 16px; margin-bottom: 8px; font-size: 17px; line-height: 1.5; font-weight: 500; color: #991b1b; }
+        .gallery-box { position: relative; margin: 16px 0; background: #f3f4f6; border-radius: 14px; padding: 10px; }
+        .gallery-img { width: 100%; max-height: 290px; object-fit: contain; border-radius: 10px; display: block; margin: 0 auto; }
+        .gallery-controls { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding: 0 6px; }
+        .gallery-btn { background: #1b4332; color: white; border: none; width: 38px; height: 34px; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background-color 0.2s; }
+        .gallery-btn:hover { background: #2e7d32; }
+        .gallery-counter { font-size: 14px; font-weight: 600; color: #4b5563; }
     </style>
 </head>
 <body>
@@ -92,10 +111,12 @@
             <button class="btn-green" onclick="checkName()">Продолжить</button>
         </div>
     </div>
-    <div id="screen-desc" class="hidden">
+    <!-- Вторая страница (с описанием) + картинка слева снизу -->
+    <div id="screen-desc" class="desc-screen hidden">
         <h1>✨ С наступающим!</h1>
         <p id="desc-text" style="white-space: pre-line;"></p>
         <button class="btn-green" onclick="openCalendar()">Открыть календарь 🎁</button>
+        <img id="desc-corner-img" src="" alt="" class="desc-bottom-left-img hidden">
     </div>
     <div id="screen-calendar" class="hidden">
         <h1>Выберите сегодняшнюю дату</h1>
@@ -107,6 +128,14 @@
         <div class="modal-garland" id="modal-garland"></div>
         <h2 id="modal-title"></h2>
         <p id="modal-body"></p>
+        <div id="modal-gallery" class="gallery-box hidden">
+            <img id="gallery-img" class="gallery-img" src="" alt="Фото">
+            <div class="gallery-controls">
+                <button class="gallery-btn" onclick="changePhoto(-1)">‹</button>
+                <span id="gallery-counter" class="gallery-counter"></span>
+                <button class="gallery-btn" onclick="changePhoto(1)">›</button>
+            </div>
+        </div>
         <div id="modal-hint" class="hint-box hidden"></div>
         <button class="btn-green" onclick="closeModal()">Понятно</button>
     </div>
@@ -114,24 +143,46 @@
 <script>
     // ================= НАСТРОЙКИ (ЗАПОЛНИТЕ САМИ) =================
     // false — будущие даты закрыты до нужного дня
-    // true  — режим проверки (открываются все даты)
+    // true  — режим проверки (открываются все даты + подарок на 24.12)
     const TEST_MODE = false;
     const ALLOWED_NAME = "Вера";
+
+    // КАРТИНКА СЛЕВА СНИЗУ НА ВТОРОЙ СТРАНИЦЕ (укажите имя файла рядом с index.html или оставьте "" чтобы скрыть):
+    const SECOND_PAGE_IMAGE = "gift_corner.png";
+
     const CUSTOM_DESCRIPTION =
         "Привет, {name}! До Нового Года осталась всего неделя.\n\n" +
         "Каждый день открывай окошко с сегодняшней датой,\n" +
         "чтобы получить поздравление и узнать, где спрятан твой сюрприз!";
+
+    // СПИСОК ФОТОГРАФИЙ ДЛЯ 28.12:
+    const PHOTOS_28 = [
+        "photo1.jpg",
+        "photo2.jpg",
+        "photo3.jpg",
+        "photo4.jpg"
+    ];
+
     const ADVENT_DATA = {
         "2026-12-24": { label: "24.12", greeting: "С первым днем адвента! Пусть праздничное настроение согревает тебя.", hint: "Подсказка: загляни в карман зимней куртки в прихожей." },
         "2026-12-25": { label: "25.12", greeting: "Волшебство уже совсем близко! Желаю чудесного дня.", hint: "Подсказка: проверь полку с любимыми кружками на кухне." },
         "2026-12-26": { label: "26.12", greeting: "Пусть каждый день приносит маленькие радости и поводы для улыбки!", hint: "Подсказка: поищи под диванной подушкой в гостиной." },
         "2026-12-27": { label: "27.12", greeting: "До праздника осталось совсем чуть-чуть. Самое время загадывать желания!", hint: "Подсказка: загляни в верхний ящик рабочего стола." },
-        "2026-12-28": { label: "28.12", greeting: "Пусть в доме пахнет мандаринами, а на душе будет тепло и уютно.", hint: "Подсказка: проверь барабан стиральной машины (там точно сухо!)." },
+        "2026-12-28": { label: "28.12", greeting: "Пусть в доме пахнет мандаринами, а на душе будет тепло и уютно.", hint: "Подсказка: проверь барабан стиральной машины (там точно сухо!).", photos: PHOTOS_28 },
         "2026-12-29": { label: "29.12", greeting: "Пусть все тревоги останутся в уходящем году, а впереди ждут только победы!", hint: "Подсказка: загляни в духовку (главное — не включай её!)." },
         "2026-12-30": { label: "30.12", greeting: "Завтра главная ночь года! Заряжайся праздничной энергией.", hint: "Подсказка: поищи среди книг на самой нижней полке." },
         "2026-12-31": { label: "31.12", greeting: "С наступающим Новым Годом! Пусть сбудутся самые заветные мечты!", hint: "Подсказка: главный подарок уже ждет тебя под елкой!" }
     };
     // ===============================================================
+    if (SECOND_PAGE_IMAGE) {
+        const cornerImg = document.getElementById("desc-corner-img");
+        cornerImg.src = SECOND_PAGE_IMAGE;
+        cornerImg.classList.remove("hidden");
+    }
+
+    let currentPhotos = [];
+    let currentPhotoIdx = 0;
+
     function fillGarland(elementId, count) {
         const el = document.getElementById(elementId);
         for (let i = 0; i < count; i++) {
@@ -140,9 +191,7 @@
             el.appendChild(bulb);
         }
     }
-    // Адаптивное число лампочек для гирлянды во всю ширину страницы
-    const pageBulbsCount = Math.max(12, Math.floor(window.innerWidth / 45));
-    fillGarland("page-garland", pageBulbsCount);
+    fillGarland("page-garland", Math.max(12, Math.floor(window.innerWidth / 45)));
     fillGarland("modal-garland", 14);
 
     function startSnow() {
@@ -160,16 +209,33 @@
             snowContainer.appendChild(flake);
         }
     }
-    // Запускаем снежинки сразу при открытии страницы
     startSnow();
 
     function getTodayStr() {
         const now = new Date();
         return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
-    function showModal(title, text, hint = "") {
+    function updateGalleryView() {
+        document.getElementById("gallery-img").src = currentPhotos[currentPhotoIdx];
+        document.getElementById("gallery-counter").innerText = `${currentPhotoIdx + 1} / ${currentPhotos.length}`;
+    }
+    function changePhoto(step) {
+        if (!currentPhotos.length) return;
+        currentPhotoIdx = (currentPhotoIdx + step + currentPhotos.length) % currentPhotos.length;
+        updateGalleryView();
+    }
+    function showModal(title, text, hint = "", photos = []) {
         document.getElementById("modal-title").innerText = title;
         document.getElementById("modal-body").innerText = text;
+        const galleryEl = document.getElementById("modal-gallery");
+        if (photos && photos.length > 0) {
+            currentPhotos = photos;
+            currentPhotoIdx = 0;
+            updateGalleryView();
+            galleryEl.classList.remove("hidden");
+        } else {
+            galleryEl.classList.add("hidden");
+        }
         const hintEl = document.getElementById("modal-hint");
         if (hint) { hintEl.innerText = "🎁 " + hint; hintEl.classList.remove("hidden"); }
         else { hintEl.classList.add("hidden"); }
@@ -198,14 +264,16 @@
         } else {
             btnElement.classList.add("opened");
             const item = ADVENT_DATA[dateKey];
-            showModal(`Поздравление на ${item.label}`, item.greeting, item.hint);
+            showModal(`Поздравление на ${item.label}`, item.greeting, item.hint, item.photos || []);
         }
     }
     const container = document.getElementById("dates-container");
+    const todayForGift = TEST_MODE ? "2026-12-24" : getTodayStr();
     for (const [dateKey, data] of Object.entries(ADVENT_DATA)) {
         const btn = document.createElement("button");
         btn.className = "date-btn";
-        btn.innerText = data.label;
+        btn.innerHTML = `<span>${data.label}</span>`;
+        if (dateKey === todayForGift) { btn.classList.add("today-gift"); }
         btn.onclick = () => handleDateClick(dateKey, btn);
         container.appendChild(btn);
     }
