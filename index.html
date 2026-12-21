@@ -44,16 +44,17 @@
         .warm-window { fill: #fde047; }
         #house-door-leaf { transition: transform 0.5s ease; transform-origin: 176px 190px; }
         .house-wrapper.zooming-in #house-door-leaf { transform: scaleX(0.12); }
-        .desc-bottom-left-img { position: absolute; bottom: -12px; left: -8px; width: 100px; height: auto; object-fit: contain; pointer-events: none; }
+                .desc-bottom-left-img { position: absolute; bottom: -12px; left: -8px; width: 105px; height: auto; object-fit: contain; pointer-events: none; z-index: 3; }
         @media (max-width: 600px) {
             .card { padding: 24px 16px; border-radius: 18px; }
             .intro-layout { flex-direction: column; gap: 12px; }
             .santa-box { width: 130px; }
-            .house-wrapper { max-width: 290px; }
-            .desc-bottom-left-img { width: 76px; bottom: -10px; left: -6px; }
+            .house-wrapper { max-width: 280px; }
+            .desc-bottom-left-img { position: static; width: 95px; margin: 12px auto 0; display: block; }
             h1 { font-size: 20px; }
             p { font-size: 15px; }
         }
+
         h1 { font-size: 22px; margin-top: 0; color: #1b4332; }
         p { font-size: 16px; line-height: 1.5; color: #374151; }
         input { width: 100%; max-width: 260px; padding: 12px 16px; font-size: 16px; border: 2px solid #d1d5db; border-radius: 12px; text-align: center; margin: 10px 0; outline: none; }
